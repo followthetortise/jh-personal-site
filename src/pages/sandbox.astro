@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Sandbox">
+  <!-- Header with name -->
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold">Jason Humboldt</h1>
+  </header>
+
+  <!-- Profile photo -->
+  <div class="mb-10">
+    <div class="w-24 h-24 rounded-full bg-text/20 overflow-hidden">
+      <!-- Add your photo here: <img src="/photo.jpg" alt="Jason" class="w-full h-full object-cover" /> -->
+    </div>
+  </div>
+
+  <!-- Animated greeting -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">
+      <span id="typed-text"></span><span id="cursor" class="animate-blink">|</span>
+    </h2>
+    <p id="subheading" class="text-lg text-text/60 opacity-0 transition-opacity duration-500"></p>
+  </section>
+
+  <!-- Me In 10 Seconds -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">Me In 10 Seconds</h2>
+    <ul class="space-y-2 text-text/80">
+      <li class="flex gap-3"><span>⛷️</span><span>I grew up skiing, climbing and backpacking in Washington State, USA.</span></li>
+      <li class="flex gap-3"><span>💼</span><span>For work I help grow ecommerce brands using a mix of modern automation and old school marketing techniques.</span></li>
+      <li class="flex gap-3"><span>📍</span><span>I currently live in <a href="/now" class="text-teal hover:underline">Ahangama, Sri Lanka</a> 🌴</span></li>
+      <li class="flex gap-3"><span>💻</span><span>I built this site with Claude Code, and I'm building <a href="/now" class="text-teal hover:underline">other things</a>.</span></li>
+      <li class="flex gap-3"><span>✍️</span><span>Trying to write something small everyday.</span></li>
+      <li class="flex gap-3"><span>🎬</span><span>I make <a href="#" class="text-teal hover:underline">Travel</a> and <a href="#" class="text-teal hover:underline">Other</a> videos for YouTube.</span></li>
+      <li class="flex gap-3"><span>📚</span><span>Have a habit of buying too many books and try my best to read them.</span></li>
+      <li class="flex gap-3"><span>👁️</span><span>Here's what I'm up to <a href="/now" class="text-teal hover:underline">right now</a>.</span></li>
+    </ul>
+  </section>
+
+  <footer class="pt-8 border-t border-text/10 flex justify-center gap-6 text-2xl text-text/50">
+    <a href="#" class="hover:text-text transition-colors">✉️</a>
+    <a href="#" class="hover:text-text transition-colors">▶️</a>
+    <a href="#" class="hover:text-text transition-colors">🐱</a>
+    <a href="#" class="hover:text-text transition-colors">🎵</a>
+  </footer>
+</BaseLayout>
+
+<style>
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .animate-blink {
+    animation: blink 1s infinite;
+  }
+</style>
+
+<script>
+  const message = "Hey... I'm Jason 👋";
+  const typedText = document.getElementById('typed-text');
+  const cursor = document.getElementById('cursor');
+  const subheading = document.getElementById('subheading');
+
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const now = new Date();
+  const today = days[now.getDay()];
+  const hour = now.getHours();
+
+  let timeOfDay;
+  let skyEmoji;
+  if (hour >= 5 && hour < 12) {
+    timeOfDay = 'Morning';
+    skyEmoji = '☀️';
+  } else if (hour >= 12 && hour < 17) {
+    timeOfDay = 'Afternoon';
+    skyEmoji = '☀️';
+  } else if (hour >= 17 && hour < 21) {
+    timeOfDay = 'Evening';
+    skyEmoji = '🌙';
+  } else {
+    timeOfDay = 'Night';
+    skyEmoji = '🌙';
+  }
+
+  let i = 0;
+
+  function typeWriter() {
+    if (i < message.length) {
+      typedText!.textContent += message.charAt(i);
+      i++;
+      setTimeout(typeWriter, 120);
+    } else {
+      cursor!.remove();
+      subheading!.textContent = `Happy ${today} ${timeOfDay} ${skyEmoji}`;
+      subheading!.classList.remove('opacity-0');
+      subheading!.classList.add('opacity-100');
+    }
+  }
+
+  typeWriter();
+</script>

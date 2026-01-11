@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Jason Humboldt">
+  <!-- Header with name + tagline -->
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold">Jason Humboldt</h1>
+    <p class="text-text/60 mt-1">Operator, marketer, and occasional vibecoder.</p>
+  </header>
+
+  <!-- Profile photo -->
+  <div class="mb-10">
+    <div class="w-24 h-24 rounded-full bg-text/20 overflow-hidden">
+      <!-- Add your photo here: <img src="/photo.jpg" alt="Jason" class="w-full h-full object-cover" /> -->
+    </div>
+  </div>
+
+  <!-- Animated greeting -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">
+      <span id="typed-text"></span><span id="cursor" class="animate-blink">|</span>
+    </h2>
+    <p id="subheading" class="text-lg text-text/60 opacity-0 transition-opacity duration-500"></p>
+  </section>
+
+  <!-- Hello -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">Hello</h2>
+    <ul class="space-y-2 text-text/80">
+      <li class="flex gap-3"><span>🧩</span><span>I build systems that make online businesses run smoother (and customers happier).</span></li>
+      <li class="flex gap-3"><span>🏄‍♂️</span><span>I tend to live near waves. Currently in <a href="/now" class="text-teal hover:underline">Ahangama, Sri Lanka</a> 🌴</span></li>
+      <li class="flex gap-3"><span>🧠</span><span>Current obsession: practical AI workflows (not hype).</span></li>
+      <li class="flex gap-3"><span>🧪</span><span>I keep a public lab of <a href="/projects" class="text-teal hover:underline">experiments</a>: vibecoding, dashboards, automations, prototypes.</span></li>
+      <li class="flex gap-3"><span>📚</span><span>I read like it's my job (sometimes it is).</span></li>
+      <li class="flex gap-3"><span>🗺️</span><span>I'm usually somewhere new. I write <a href="/field-notes" class="text-teal hover:underline">field notes</a> as I go.</span></li>
+      <li class="flex gap-3"><span>✉️</span><span>Say hello: <a href="mailto:hello@jasonhumboldt.com" class="text-teal hover:underline">hello@jasonhumboldt.com</a></span></li>
+    </ul>
+  </section>
+
+  <!-- What I'm focused on -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">What I'm Focused On</h2>
+    <ul class="space-y-2 text-text/80">
+      <li class="flex gap-3"><span>⚙️</span><span><strong class="text-text">Operating:</strong> growing ecommerce brands profitably (without burning out the humans).</span></li>
+      <li class="flex gap-3"><span>🤖</span><span><strong class="text-text">AI for commerce:</strong> playbooks, agents, support automation, analytics habits.</span></li>
+      <li class="flex gap-3"><span>🧱</span><span><strong class="text-text">Building:</strong> small tools that scratch my own itch (then I share them).</span></li>
+      <li class="flex gap-3"><span>✍️</span><span><strong class="text-text">Writing:</strong> short, useful pieces—shipping > polishing forever.</span></li>
+      <li class="flex gap-3"><span>🌱</span><span><strong class="text-text">Long-game:</strong> learning, resilience, and a few "future homestead" curiosities.</span></li>
+    </ul>
+  </section>
+
+  <!-- Current Experiments -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">Current Experiments</h2>
+    <div class="grid gap-4">
+      <div class="border border-text/10 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-medium text-gold">Voice inbox organizer</h3>
+          <span class="text-xs bg-green/20 text-green px-2 py-1 rounded">building</span>
+        </div>
+        <p class="text-text/60 text-sm">Todoist + voice notes = automated task capture.</p>
+      </div>
+      <div class="border border-text/10 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-medium text-gold">Support autopilot tuning</h3>
+          <span class="text-xs bg-teal/20 text-teal px-2 py-1 rounded">testing</span>
+        </div>
+        <p class="text-text/60 text-sm">AI customer support that actually helps (and knows when to escalate).</p>
+      </div>
+      <div class="border border-text/10 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-medium text-gold">Personal map + timeline</h3>
+          <span class="text-xs bg-coral/20 text-coral px-2 py-1 rounded">paused</span>
+        </div>
+        <p class="text-text/60 text-sm">Visual travel history meets personal wiki.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions I'm Chasing -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">Questions I'm Chasing</h2>
+    <ul class="space-y-2 text-text/70 italic">
+      <li class="flex gap-3"><span class="not-italic">🔍</span><span>How small can a team stay while support quality rises?</span></li>
+      <li class="flex gap-3"><span class="not-italic">🔍</span><span>What AI workflows actually save time after week 3?</span></li>
+      <li class="flex gap-3"><span class="not-italic">🔍</span><span>What does low-friction personal publishing look like?</span></li>
+    </ul>
+  </section>
+
+  <!-- Mini dashboard strip -->
+  <section class="mb-12 p-4 bg-text/5 rounded-lg">
+    <p class="text-sm text-text/50 text-center">
+      This month: <span class="text-text/70">3 experiments shipped</span> · <span class="text-text/70">47 km run</span> · <span class="text-text/70">2 books finished</span> · <span class="text-text/70">~150 words learned</span>
+    </p>
+  </section>
+
+  <footer class="pt-8 border-t border-text/10 flex justify-center gap-6 text-2xl text-text/50">
+    <a href="#" class="hover:text-text transition-colors">✉️</a>
+    <a href="#" class="hover:text-text transition-colors">▶️</a>
+    <a href="#" class="hover:text-text transition-colors">🐱</a>
+    <a href="#" class="hover:text-text transition-colors">🎵</a>
+  </footer>
+</BaseLayout>
+
+<style>
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .animate-blink {
+    animation: blink 1s infinite;
+  }
+</style>
+
+<script>
+  const message = "Hey... I'm Jason 👋";
+  const typedText = document.getElementById('typed-text');
+  const cursor = document.getElementById('cursor');
+  const subheading = document.getElementById('subheading');
+
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const now = new Date();
+  const today = days[now.getDay()];
+  const hour = now.getHours();
+
+  let timeOfDay;
+  let skyEmoji;
+  if (hour >= 5 && hour < 12) {
+    timeOfDay = 'Morning';
+    skyEmoji = '☀️';
+  } else if (hour >= 12 && hour < 17) {
+    timeOfDay = 'Afternoon';
+    skyEmoji = '☀️';
+  } else if (hour >= 17 && hour < 21) {
+    timeOfDay = 'Evening';
+    skyEmoji = '🌙';
+  } else {
+    timeOfDay = 'Night';
+    skyEmoji = '🌙';
+  }
+
+  let i = 0;
+
+  function typeWriter() {
+    if (i < message.length) {
+      typedText!.textContent += message.charAt(i);
+      i++;
+      setTimeout(typeWriter, 120);
+    } else {
+      cursor!.remove();
+      subheading!.textContent = `Happy ${today} ${timeOfDay} ${skyEmoji}`;
+      subheading!.classList.remove('opacity-0');
+      subheading!.classList.add('opacity-100');
+    }
+  }
+
+  typeWriter();
+</script>

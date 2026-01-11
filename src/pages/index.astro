@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Sample data - replace with your actual content
+const currentlyReading = {
+  title: 'The Art of Doing Science and Engineering',
+  author: 'Richard Hamming',
+  isbn: '9781732265172',
+  progress: 65,
+};
+
+const latestPosts = [
+  { title: 'On building in public', date: '2026-01-05', slug: 'building-in-public' },
+  { title: 'Books that changed how I think', date: '2025-12-20', slug: 'books-that-changed-me' },
+];
+
+const socialLinks = [
+  { label: 'YouTube', href: '#', icon: 'youtube' },
+  { label: 'X', href: '#', icon: 'x' },
+  { label: 'Instagram', href: '#', icon: 'instagram' },
+  { label: 'GitHub', href: '#', icon: 'github' },
+];
+---
+
+<BaseLayout>
+  <div class="space-y-12">
+    <!-- Hero -->
+    <section class="pt-8">
+      <div class="w-32 h-32 bg-text/10 rounded-full mb-8"></div>
+
+      <h1 class="text-3xl font-semibold mb-3">Hi, I'm Jason.</h1>
+      <p class="text-text/70 text-lg mb-4">
+        Curious builder exploring ideas at the intersection of technology, creativity, and human flourishing.
+      </p>
+
+      <p class="text-text/50 text-sm mb-6">Currently in: San Francisco, CA</p>
+
+      <!-- Social Links -->
+      <div class="flex gap-4">
+        {socialLinks.map(link => (
+          <a
+            href={link.href}
+            class="text-text/50 hover:text-teal transition-colors text-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <hr class="border-text/10" />
+
+    <!-- Currently Reading -->
+    <section>
+      <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Currently Reading</h2>
+
+      <div class="flex gap-4">
+        <img
+          src={`https://covers.openlibrary.org/b/isbn/${currentlyReading.isbn}-M.jpg`}
+          alt={currentlyReading.title}
+          class="w-16 h-24 object-cover rounded"
+          loading="lazy"
+        />
+        <div class="flex-1">
+          <p class="font-medium text-gold">{currentlyReading.title}</p>
+          <p class="text-text/50 text-sm mb-3">{currentlyReading.author}</p>
+
+          <!-- Progress bar -->
+          <div class="h-1.5 bg-text/10 rounded-full overflow-hidden">
+            <div
+              class="h-full bg-green rounded-full"
+              style={`width: ${currentlyReading.progress}%`}
+            ></div>
+          </div>
+          <p class="text-text/40 text-xs mt-1">{currentlyReading.progress}% complete</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-text/10" />
+
+    <!-- Latest Writing -->
+    <section>
+      <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Latest Writing</h2>
+
+      <ul class="space-y-3">
+        {latestPosts.map(post => (
+          <li>
+            <a href={`/writing/${post.slug}`} class="group flex items-baseline gap-3">
+              <span class="text-text group-hover:text-gold transition-colors">
+                {post.title}
+              </span>
+              <span class="text-text/40 text-sm">{post.date}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a href="/writing" class="inline-block mt-4 text-teal text-sm hover:underline">
+        View all posts
+      </a>
+    </section>
+
+    <hr class="border-text/10" />
+
+    <!-- Newsletter -->
+    <section>
+      <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Stay in Touch</h2>
+
+      <form class="flex gap-2">
+        <input
+          type="email"
+          placeholder="your@email.com"
+          class="flex-1 bg-text/5 border border-text/10 rounded px-3 py-2 text-sm placeholder:text-text/30 focus:outline-none focus:border-gold"
+        />
+        <button
+          type="submit"
+          class="bg-gold text-background px-4 py-2 rounded text-sm font-medium hover:bg-gold/90 transition-colors"
+        >
+          Subscribe
+        </button>
+      </form>
+      <p class="text-text/40 text-xs mt-2">Occasional updates. No spam.</p>
+    </section>
+  </div>
+</BaseLayout>

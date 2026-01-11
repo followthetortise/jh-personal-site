@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Photos - Jason Humboldt">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold">Photos</h1>
+    <p class="text-text/60 mt-1">Some photos I like.</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+
+    <div class="thumb" onclick="openModal(0)">
+      <img src="/nov 6th 2022/images/mancora-seal.png" alt="Mancora Town Seal" />
+      <div class="overlay"><span>MANCORA TOWN SEAL</span></div>
+    </div>
+
+    <div class="thumb" onclick="openModal(1)">
+      <img src="/nov 6th 2022/images/fish-painting.jpg" alt="Fish From the Dream World" />
+      <div class="overlay"><span>FISH FROM THE DREAM WORLD</span></div>
+    </div>
+
+    <div class="thumb" onclick="openModal(2)">
+      <img src="/nov 6th 2022/images/angry-pufferfish.jpg" alt="Angry Pufferfish" />
+      <div class="overlay"><span>ANGRY PUFFERFISH</span></div>
+    </div>
+
+    <div class="thumb" onclick="openModal(3)">
+      <img src="/nov 6th 2022/images/mancora-sunset.jpg" alt="Mancora Sunset" />
+      <div class="overlay"><span>MANCORA SUNSET</span></div>
+    </div>
+
+    <div class="thumb" onclick="openModal(4)">
+      <img src="/nov 6th 2022/images/mancora-horses.jpg" alt="Beach Horses" />
+      <div class="overlay"><span>BEACH HORSES</span></div>
+    </div>
+
+    <div class="thumb" onclick="openModal(5)">
+      <img src="/nov 6th 2022/images/mancora-boatyard.jpg" alt="Mancora Boatyard" />
+      <div class="overlay"><span>MANCORA BOATYARD</span></div>
+    </div>
+
+  </div>
+
+  <div id="modal">
+    <span id="close-btn" onclick="closeModal()">&times;</span>
+    <button id="prev-btn" onclick="event.stopPropagation(); navigate(-1)">&#10094;</button>
+    <button id="next-btn" onclick="event.stopPropagation(); navigate(1)">&#10095;</button>
+    <div id="modal-content">
+      <img id="modal-img" />
+      <div id="modal-caption">
+        <p id="caption-text"></p>
+        <p id="caption-location"></p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .thumb {
+    position: relative;
+    width: 100%;
+    padding-bottom: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .thumb img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumb .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(50, 50, 50, 0.75);
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .thumb:hover .overlay {
+    opacity: 1;
+  }
+
+  .thumb .overlay span {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  #modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  #modal.show {
+    display: flex;
+  }
+
+  #modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  #modal-content.slide-left {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+
+  #modal-content.slide-right {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+
+  #modal-img {
+    max-width: 85%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  #modal-caption {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  #caption-text {
+    color: #e0e0e0;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  #caption-location {
+    color: rgba(224, 224, 224, 0.6);
+    font-size: 14px;
+  }
+
+  #close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 40px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 1001;
+  }
+
+  #close-btn:hover {
+    color: white;
+  }
+
+  #prev-btn, #next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 48px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 20px;
+    z-index: 1001;
+  }
+
+  #prev-btn:hover, #next-btn:hover {
+    color: white;
+  }
+
+  #prev-btn {
+    left: 20px;
+  }
+
+  #next-btn {
+    right: 20px;
+  }
+</style>
+
+<script is:inline>
+  const photos = [
+    { src: '/nov 6th 2022/images/mancora-seal.png', caption: 'This is a caption 1', location: 'Mancora, Peru' },
+    { src: '/nov 6th 2022/images/fish-painting.jpg', caption: 'This is a caption 2', location: 'Mancora, Peru' },
+    { src: '/nov 6th 2022/images/angry-pufferfish.jpg', caption: 'This is a caption 3', location: 'Mancora, Peru' },
+    { src: '/nov 6th 2022/images/mancora-sunset.jpg', caption: 'This is a caption 4', location: 'Mancora, Peru' },
+    { src: '/nov 6th 2022/images/mancora-horses.jpg', caption: 'This is a caption 5', location: 'Mancora, Peru' },
+    { src: '/nov 6th 2022/images/mancora-boatyard.jpg', caption: 'This is a caption 6', location: 'Mancora, Peru' },
+  ];
+
+  let currentIndex = 0;
+
+  function openModal(index) {
+    currentIndex = index;
+    showPhoto();
+    document.getElementById('modal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function showPhoto(direction) {
+    const content = document.getElementById('modal-content');
+    const photo = photos[currentIndex];
+
+    if (direction) {
+      content.classList.add(direction === 1 ? 'slide-left' : 'slide-right');
+      setTimeout(() => {
+        document.getElementById('modal-img').src = photo.src;
+        document.getElementById('caption-text').textContent = photo.caption;
+        document.getElementById('caption-location').textContent = '📍 ' + photo.location;
+        content.classList.remove('slide-left', 'slide-right');
+      }, 150);
+    } else {
+      document.getElementById('modal-img').src = photo.src;
+      document.getElementById('caption-text').textContent = photo.caption;
+      document.getElementById('caption-location').textContent = '📍 ' + photo.location;
+    }
+  }
+
+  function navigate(direction) {
+    currentIndex = (currentIndex + direction + photos.length) % photos.length;
+    showPhoto(direction);
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('modal').classList.contains('show')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') navigate(-1);
+    if (e.key === 'ArrowRight') navigate(1);
+  });
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
