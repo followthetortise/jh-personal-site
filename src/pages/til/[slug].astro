@@ -1,0 +1,109 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('til');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<BaseLayout title={`${post.data.title} - TIL`}>
+  <article class="prose prose-invert max-w-none">
+    <a href="/til" class="text-teal hover:text-gold text-sm no-underline mb-8 inline-block">
+      &larr; Back to TIL
+    </a>
+
+    <header class="mb-8 not-prose">
+      <time class="text-sm text-text/50" datetime={post.data.publishDate.toISOString()}>
+        {formatDate(post.data.publishDate)}
+      </time>
+      <h1 class="text-3xl font-bold text-gold mt-2 mb-4">{post.data.title}</h1>
+      {post.data.tags && post.data.tags.length > 0 && (
+        <div class="flex gap-2">
+          {post.data.tags.map(tag => (
+            <span class="text-xs px-2 py-1 bg-text/10 text-text/60 rounded">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="til-content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .til-content {
+    color: #e0e0e0;
+  }
+
+  .til-content p {
+    margin-bottom: 1.25rem;
+    line-height: 1.75;
+  }
+
+  .til-content a {
+    color: #26c6da;
+  }
+
+  .til-content a:hover {
+    color: #e5a91a;
+  }
+
+  .til-content code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+  }
+
+  .til-content pre {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .til-content pre code {
+    background: none;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .til-content ul, .til-content ol {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .til-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .til-content blockquote {
+    border-left: 3px solid #e5a91a;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: rgba(224, 224, 224, 0.8);
+  }
+</style>
