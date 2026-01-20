@@ -1,128 +1,174 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Sample data - replace with your actual content
 const currentlyReading = {
   title: 'The Art of Doing Science and Engineering',
   author: 'Richard Hamming',
   isbn: '9781732265172',
   progress: 65,
 };
-
-const latestPosts = [
-  { title: 'On building in public', date: '2026-01-05', slug: 'building-in-public' },
-  { title: 'Books that changed how I think', date: '2025-12-20', slug: 'books-that-changed-me' },
-];
-
-const socialLinks = [
-  { label: 'YouTube', href: '#', icon: 'youtube' },
-  { label: 'X', href: '#', icon: 'x' },
-  { label: 'Instagram', href: '#', icon: 'instagram' },
-  { label: 'GitHub', href: '#', icon: 'github' },
-];
 ---
 
-<BaseLayout>
-  <div class="space-y-12">
-    <!-- Hero -->
-    <section class="pt-8">
-      <div class="w-32 h-32 bg-text/10 rounded-full mb-8"></div>
+<BaseLayout title="Jason Humboldt">
+  <!-- Header with name + tagline -->
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold">Jason Humboldt</h1>
+    <p class="text-text/60 mt-1">Operator, marketer, and occasional vibecoder.</p>
+  </header>
 
-      <h1 class="text-3xl font-semibold mb-3">Hi, I'm Jason.</h1>
-      <p class="text-text/70 text-lg mb-4">
-        Curious builder exploring ideas at the intersection of technology, creativity, and human flourishing.
-      </p>
-
-      <p class="text-text/50 text-sm mb-6">Currently in: San Francisco, CA</p>
-
-      <!-- Social Links -->
-      <div class="flex gap-4">
-        {socialLinks.map(link => (
-          <a
-            href={link.href}
-            class="text-text/50 hover:text-teal transition-colors text-sm"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <hr class="border-text/10" />
-
-    <!-- Currently Reading -->
-    <section>
-      <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Currently Reading</h2>
-
-      <div class="flex gap-4">
-        <img
-          src={`https://covers.openlibrary.org/b/isbn/${currentlyReading.isbn}-M.jpg`}
-          alt={currentlyReading.title}
-          class="w-16 h-24 object-cover rounded"
-          loading="lazy"
-        />
-        <div class="flex-1">
-          <p class="font-medium text-gold">{currentlyReading.title}</p>
-          <p class="text-text/50 text-sm mb-3">{currentlyReading.author}</p>
-
-          <!-- Progress bar -->
-          <div class="h-1.5 bg-text/10 rounded-full overflow-hidden">
-            <div
-              class="h-full bg-green rounded-full"
-              style={`width: ${currentlyReading.progress}%`}
-            ></div>
-          </div>
-          <p class="text-text/40 text-xs mt-1">{currentlyReading.progress}% complete</p>
-        </div>
-      </div>
-    </section>
-
-    <hr class="border-text/10" />
-
-    <!-- Latest Writing -->
-    <section>
-      <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Latest Writing</h2>
-
-      <ul class="space-y-3">
-        {latestPosts.map(post => (
-          <li>
-            <a href={`/writing/${post.slug}`} class="group flex items-baseline gap-3">
-              <span class="text-text group-hover:text-gold transition-colors">
-                {post.title}
-              </span>
-              <span class="text-text/40 text-sm">{post.date}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <a href="/writing" class="inline-block mt-4 text-teal text-sm hover:underline">
-        View all posts
-      </a>
-    </section>
-
-    <hr class="border-text/10" />
-
-    <!-- Newsletter -->
-    <section>
-      <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Stay in Touch</h2>
-
-      <form class="flex gap-2">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          class="flex-1 bg-text/5 border border-text/10 rounded px-3 py-2 text-sm placeholder:text-text/30 focus:outline-none focus:border-gold"
-        />
-        <button
-          type="submit"
-          class="bg-gold text-background px-4 py-2 rounded text-sm font-medium hover:bg-gold/90 transition-colors"
-        >
-          Subscribe
-        </button>
-      </form>
-      <p class="text-text/40 text-xs mt-2">Occasional updates. No spam.</p>
-    </section>
+  <!-- Profile photo -->
+  <div class="mb-10">
+    <div class="w-24 h-24 rounded-full bg-text/20 overflow-hidden">
+      <!-- Add your photo here: <img src="/photo.jpg" alt="Jason" class="w-full h-full object-cover" /> -->
+    </div>
   </div>
+
+  <!-- Animated greeting -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">
+      <span id="typed-text"></span><span id="cursor" class="animate-blink">|</span>
+    </h2>
+    <p id="subheading" class="text-lg text-text/60 opacity-0 transition-opacity duration-500"></p>
+  </section>
+
+  <hr class="border-text/10 my-8" />
+
+  <!-- Hello -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">Here's a quick intro:</h2>
+    <ul class="space-y-2 text-text/80">
+      <li class="flex gap-3"><span>🏔️</span><span>I grew up skiing, climbing, and backpacking in Washington State, USA.</span></li>
+      <li class="flex gap-3"><span>🇪🇸</span><span>I have a base in Spain (Granada) for half the year, and travel the other half.</span></li>
+      <li class="flex gap-3"><span>📍</span><span>I'm currently in Ahangama, Sri Lanka.</span></li>
+      <li class="flex gap-3"><span>📈</span><span>I grow ecommerce brands using modern tech + old-school marketing principles.</span></li>
+      <li class="flex gap-3"><span>📚</span><span>I read a lot, and like to run and play outside in general.</span></li>
+      <li class="flex gap-3"><span>🤖</span><span>Vibecoding as a hobby (this site built with Claude Code).</span></li>
+      <li class="flex gap-3"><span>✉️</span><span>Say hello: <a href="mailto:hello@jasonhumboldt.com" class="text-teal hover:underline">hello@jasonhumboldt.com</a></span></li>
+    </ul>
+  </section>
+
+  <hr class="border-text/10 my-8" />
+
+  <!-- Currently Reading -->
+  <section class="mb-12">
+    <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Currently Reading</h2>
+
+    <div class="flex gap-4">
+      <img
+        src={`https://covers.openlibrary.org/b/isbn/${currentlyReading.isbn}-M.jpg`}
+        alt={currentlyReading.title}
+        class="w-16 h-24 object-cover rounded"
+        loading="lazy"
+      />
+      <div class="flex-1">
+        <p class="font-medium text-gold">{currentlyReading.title}</p>
+        <p class="text-text/50 text-sm mb-3">{currentlyReading.author}</p>
+
+        <!-- Progress bar -->
+        <div class="h-1.5 bg-text/10 rounded-full overflow-hidden">
+          <div
+            class="h-full bg-green rounded-full"
+            style={`width: ${currentlyReading.progress}%`}
+          ></div>
+        </div>
+        <p class="text-text/40 text-xs mt-1">{currentlyReading.progress}% complete</p>
+      </div>
+    </div>
+  </section>
+
+
+  <hr class="border-text/10 my-8" />
+
+  <!-- Mini dashboard strip -->
+  <section class="mb-12 p-4 bg-text/5 rounded-lg">
+    <p class="text-sm text-text/50 text-center">
+      This month: <span class="text-text/70">3 experiments shipped</span> · <span class="text-text/70">47 km run</span> · <span class="text-text/70">2 books finished</span> · <span class="text-text/70">~150 words learned</span>
+    </p>
+  </section>
+
+  <hr class="border-text/10 my-8" />
+
+  <!-- Newsletter -->
+  <section class="mb-12">
+    <h2 class="text-sm font-medium text-text/50 uppercase tracking-wide mb-4">Stay in Touch</h2>
+
+    <form class="flex gap-2">
+      <input
+        type="email"
+        placeholder="your@email.com"
+        class="flex-1 bg-text/5 border border-text/10 rounded px-3 py-2 text-sm placeholder:text-text/30 focus:outline-none focus:border-gold"
+      />
+      <button
+        type="submit"
+        class="bg-gold text-background px-4 py-2 rounded text-sm font-medium hover:bg-gold/90 transition-colors"
+      >
+        Subscribe
+      </button>
+    </form>
+    <p class="text-text/40 text-xs mt-2">Occasional updates. No spam.</p>
+  </section>
+
+  <footer class="pt-8 border-t border-text/10 flex justify-center gap-6 text-2xl text-text/50">
+    <a href="#" class="hover:text-text transition-colors">✉️</a>
+    <a href="#" class="hover:text-text transition-colors">▶️</a>
+    <a href="#" class="hover:text-text transition-colors">🐱</a>
+    <a href="#" class="hover:text-text transition-colors">🎵</a>
+    <a href="/scrapbox" class="hover:text-text transition-colors">.</a>
+  </footer>
 </BaseLayout>
+
+<style>
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .animate-blink {
+    animation: blink 1s infinite;
+  }
+</style>
+
+<script>
+  const message = "Hey... I'm Jason 👋";
+  const typedText = document.getElementById('typed-text');
+  const cursor = document.getElementById('cursor');
+  const subheading = document.getElementById('subheading');
+
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const now = new Date();
+  const today = days[now.getDay()];
+  const hour = now.getHours();
+
+  let timeOfDay;
+  let skyEmoji;
+  if (hour >= 5 && hour < 12) {
+    timeOfDay = 'Morning';
+    skyEmoji = '☀️';
+  } else if (hour >= 12 && hour < 17) {
+    timeOfDay = 'Afternoon';
+    skyEmoji = '☀️';
+  } else if (hour >= 17 && hour < 21) {
+    timeOfDay = 'Evening';
+    skyEmoji = '🌙';
+  } else {
+    timeOfDay = 'Night';
+    skyEmoji = '🌙';
+  }
+
+  let i = 0;
+
+  function typeWriter() {
+    if (i < message.length) {
+      typedText!.textContent += message.charAt(i);
+      i++;
+      setTimeout(typeWriter, 120);
+    } else {
+      cursor!.remove();
+      subheading!.textContent = `Happy ${today} ${timeOfDay} ${skyEmoji}`;
+      subheading!.classList.remove('opacity-0');
+      subheading!.classList.add('opacity-100');
+    }
+  }
+
+  typeWriter();
+</script>

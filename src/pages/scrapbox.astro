@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Scrapbox - Jason Humboldt">
+  <h1 class="text-3xl font-bold mb-12">Scrapbox</h1>
+
+  <!-- Current Experiments -->
+  <section class="mb-12">
+    <h2 class="text-2xl mb-4">Current Experiments</h2>
+    <div class="grid gap-4">
+      <div class="border border-text/10 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-medium text-gold">Voice inbox organizer</h3>
+          <span class="text-xs bg-green/20 text-green px-2 py-1 rounded">building</span>
+        </div>
+        <p class="text-text/60 text-sm">Todoist + voice notes = automated task capture.</p>
+      </div>
+      <div class="border border-text/10 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-medium text-gold">Support autopilot tuning</h3>
+          <span class="text-xs bg-teal/20 text-teal px-2 py-1 rounded">testing</span>
+        </div>
+        <p class="text-text/60 text-sm">AI customer support that actually helps (and knows when to escalate).</p>
+      </div>
+      <div class="border border-text/10 rounded-lg p-4">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-medium text-gold">Personal map + timeline</h3>
+          <span class="text-xs bg-coral/20 text-coral px-2 py-1 rounded">paused</span>
+        </div>
+        <p class="text-text/60 text-sm">Visual travel history meets personal wiki.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
